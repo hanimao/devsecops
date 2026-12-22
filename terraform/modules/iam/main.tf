@@ -1,6 +1,6 @@
 
 data "aws_route53_zone" "main" {
-  name         = var.domain_name
+  name         = "hanimao.com"
   private_zone = false
 }
 
@@ -41,8 +41,8 @@ resource "aws_route53_record" "app" {
   type    = "A"
 
   alias {
-    name                   = var.aws_dns_name.name 
-    zone_id                = var.alb_zone_id.zone_id 
+    name                   = var.aws_dns_name
+    zone_id                = var.alb_zone_id
     evaluate_target_health = true
   }
 }
@@ -78,7 +78,7 @@ resource "aws_iam_role_policy" "ecs_execution_secrets" {
     Statement = [{
       Effect   = "Allow"
       Action   = ["secretsmanager:GetSecretValue"]
-      Resource = var.secret_arn
+      Resource = aws_secretsmanager_secret.app.arn
     }]
   })
 }
@@ -89,5 +89,26 @@ resource "aws_iam_role" "ecs_task" {
   assume_role_policy = data.aws_iam_policy_document.ecs_tasks_assume.json
 }
 
+resource "random_password" "secret_key" {
+  length  = 48
+  special = false
+}
 
+resource "random_password" "demo_password" {
+  length  = 20
+  special = false
+}
+
+resource "aws_secretsmanager_secret" "app" {
+  name                    = "devsecops/app"
+  recovery_window_in_days = 0
+}
+
+resource "aws_secretsmanager_secret_version" "app" {
+  secret_id = aws_secretsmanager_secret.app.id
+  secret_string = jsonencode({
+    SECRET_KEY    = random_password.secret_key.result
+    DEMO_PASSWORD = random_password.demo_password.result
+  })
+}
 

@@ -14,13 +14,17 @@ variable "project" {
   }
   variable "image_tag" {
     type = string
-    default = "634188077338.dkr.ecr.eu-west-2.amazonaws.com/devsecops-app:latest"
-    
+    default = "v1"
+
   }
 
+  variable "repository_url" {
+    type    = string
+    default = "634188077338.dkr.ecr.eu-west-2.amazonaws.com/devsecops-app"
+}
   variable "container_port" {
     type = number
-    default = "3000"
+    default = "80"
     
   }
 
@@ -35,4 +39,17 @@ variable "target_group_arn" {
 variable "private_subnet_ids" {
   type = list(string)
   
+}
+
+variable "secret_arn" {
+  type = string
+  
+}
+
+variable "execution_role_arn" {
+  type = string
+}
+
+variable "task_role_arn" {
+  type = string
 }

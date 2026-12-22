@@ -5,11 +5,12 @@ resource "aws_lb" "app" {
   security_groups    = [var.alb_sg_id]
   subnets            = var.public_subnet_ids
   enable_deletion_protection = false
+  drop_invalid_header_fields = true
 }
 
 resource "aws_lb_target_group" "app" {
   name        = "${var.project}-tg"
-  port        = "3000"
+  port        = "80"
   protocol    = "HTTP"
   target_type = "ip"
   vpc_id      = var.vpc_id
@@ -42,7 +43,7 @@ resource "aws_lb_listener" "https" {
  load_balancer_arn = aws_lb.app.arn
   port              = 443
   protocol          = "HTTPS"
-  ssl_policy        = "ELBSecurityPolicy-2016-08"
+  ssl_policy        = "ELBSecurityPolicy-TLS13-1-2-2021-06"
   certificate_arn   = var.certificate_arn
 
   default_action {

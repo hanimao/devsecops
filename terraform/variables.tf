@@ -8,19 +8,7 @@ variable "project" {
   default = "devsecops"
 }
 
-variable "domain_name" {
-  type = string
-}
-
-variable "subdomain" {
-  type    = string
-  default = "sentinal.hanimao.com"
-}
-
-variable "github_repo" {
-  type = string
-}
-
 variable "image_tag" {
   type = string
+  default = "v1"
 }

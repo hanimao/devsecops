@@ -1,9 +1,5 @@
 variable "domain_name" {
-  default = "sentinal.hanimao.com"
-}
-
-variable "subdomain" {
-  default = "hanimao.com"
+  default = "Sentinel.hanimao.com"
 }
 
 variable "aws_dns_name" {
@@ -17,10 +13,5 @@ variable "alb_zone_id" {
 variable "project" {
   type = string
   default = "devsecops"
-  
-}
-
-variable "secret_arn" {
-  type = string
   
 }

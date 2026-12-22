@@ -19,12 +19,12 @@ resource "aws_ecs_task_definition" "app" {
   network_mode             = "awsvpc"
   cpu                      = var.task_cpu
   memory                   = var.task_memory
-  execution_role_arn       = aws_iam_role.ecs_execution.arn
-  task_role_arn            = aws_iam_role.ecs_task.arn
+  execution_role_arn       = var.execution_role_arn
+  task_role_arn            = var.task_role_arn
 
   container_definitions = jsonencode([{
     name      = "app"
-    image     = "var.image_tag"
+    image     = "${var.repository_url}:${var.image_tag}"
     essential = true
 
     portMappings = [{
@@ -38,8 +38,8 @@ resource "aws_ecs_task_definition" "app" {
     }]
 
     secrets = [
-      { name = "SECRET_KEY", valueFrom = "${aws_secretsmanager_secret.app.arn}:SECRET_KEY::" },
-      { name = "DEMO_PASSWORD", valueFrom = "${aws_secretsmanager_secret.app.arn}:DEMO_PASSWORD::" }
+      { name = "SECRET_KEY", valueFrom = "${var.secret_arn}:SECRET_KEY::" },
+      { name = "DEMO_PASSWORD", valueFrom = "${var.secret_arn}:DEMO_PASSWORD::" }
     ]
 
     logConfiguration = {
@@ -71,29 +71,5 @@ resource "aws_ecs_service" "app" {
     container_name   = "app"
     container_port   = var.container_port
   }
-
-  depends_on = [aws_lb_listener.https]
 }
 
-resource "random_password" "secret_key" {
-  length  = 48
-  special = false
-}
-
-resource "random_password" "demo_password" {
-  length  = 20
-  special = false
-}
-
-resource "aws_secretsmanager_secret" "app" {
-  name                    = "devsecops/app"
-  recovery_window_in_days = 0
-}
-
-resource "aws_secretsmanager_secret_version" "app" {
-  secret_id = aws_secretsmanager_secret.app.id
-  secret_string = jsonencode({
-    SECRET_KEY    = random_password.secret_key.result
-    DEMO_PASSWORD = random_password.demo_password.result
-  })
-}

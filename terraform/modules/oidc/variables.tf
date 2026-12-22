@@ -1,5 +1,5 @@
 variable "github_repo" {
-  default = "devsecops"
+  default = "hanimao/devsecops"
   type = string
 }
 
