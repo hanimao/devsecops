@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Sign in &middot; Sentinel{% endblock %}
+{% block content %}
+<section class="auth">
+  <div class="panel">
+    <img class="panel-icon" src="{{ url_for('static', filename='shield.svg') }}" alt="" width="40" height="40">
+    <h2>Sign in to Sentinel</h2>
+    {% if show_hint %}<p class="muted">Demo login: <code>demo</code> / <code>sentinel123</code></p>{% endif %}
+
+    {% if error %}<div class="alert">{{ error }}</div>{% endif %}
+
+    <form method="post" action="{{ url_for('login') }}" autocomplete="off">
+      <label for="username">Username</label>
+      <input id="username" name="username" value="{{ username }}" required autofocus>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" required>
+      <button class="btn btn-block" type="submit">Sign in</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

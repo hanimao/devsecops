@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <span class="pill"><span class="dot"></span> All systems operational &middot; v{{ version }}</span>
+  <h1>Edge protection,<br><span class="accent">made visible.</span></h1>
+  <p class="lead">Sentinel is a small demo portal that sits behind an Application Load Balancer
+    and AWS WAF. Try the login, then try attacking it and watch the WAF answer with a 403.</p>
+  <div class="actions">
+    <a class="btn" href="{{ url_for('login') }}">Open the portal</a>
+    <a class="btn btn-ghost" href="{{ url_for('health') }}">/health</a>
+  </div>
+</section>
+
+<section class="grid">
+  <article class="card">
+    <h3>Managed rules</h3>
+    <p>Common rule set, known bad inputs and SQL injection protection from AWS.</p>
+  </article>
+  <article class="card">
+    <h3>Rate limiting</h3>
+    <p>Per-IP limits stop credential stuffing against the login form.</p>
+  </article>
+  <article class="card">
+    <h3>Full visibility</h3>
+    <p>WAF logs in S3, queried with Athena, with SNS alerts on rule hits.</p>
+  </article>
+</section>
+{% endblock %}
