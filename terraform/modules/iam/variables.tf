@@ -1,6 +1,3 @@
-variable "domain_name" {
-  default = "Sentinel.hanimao.com"
-}
 
 variable "aws_dns_name" {
   type = string

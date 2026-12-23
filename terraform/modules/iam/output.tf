@@ -7,7 +7,7 @@ output "zone_id" {
 }
 
 output "fqdn" {
-  value = var.domain_name
+  value = aws_route53_record.app.fqdn
 }
 
 output "secret_arn" {

@@ -5,7 +5,7 @@ data "aws_route53_zone" "main" {
 }
 
 resource "aws_acm_certificate" "app" {
-  domain_name       = var.domain_name
+  domain_name       = "*.hanimao.com"
   validation_method = "DNS"
 
   lifecycle {
@@ -37,7 +37,7 @@ resource "aws_acm_certificate_validation" "app" {
 
 resource "aws_route53_record" "app" {
   zone_id = data.aws_route53_zone.main.zone_id
-  name    = var.domain_name
+  name    = "sentinel.hanimao.com"
   type    = "A"
 
   alias {
