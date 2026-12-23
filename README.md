@@ -2,6 +2,8 @@
 
 Sentinel is a small demo login portal that runs on AWS behind a web application firewall (WAF). It shows how to protect an app in layers: malicious requests are blocked at the edge, the app runs in a private network, and all the infrastructure is written as code with Terraform.
 
+![Sentinel](/images/demo1.png)
+
 **Status:** work in progress. Finalised for deployment.
 
 **How a request travels**
